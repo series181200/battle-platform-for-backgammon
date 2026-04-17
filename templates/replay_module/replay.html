@@ -1,0 +1,404 @@
+{% extends 'base.html' %}
+{% load static %}
+    {% block title %}查看回放{% endblock %}
+{% block content %}
+	<style>
+        .divboard {
+           width: 1100px;
+            height: 700px;
+            background: url({% static 'img/bg-board.png' %}) round;
+            position: relative;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -0%);
+        }
+
+        .pp {
+            width: 60px;
+            height: 60px;
+            padding: 0;
+            border: none;
+            position: absolute;
+            transform: translate(-50%, -50%);
+            margin: unset;
+        }
+
+        .h1dice {
+            width: 60px;
+            height: 60px;
+            padding: 0;
+            border: none;
+            position: absolute;
+            transform: translate(-50%, -0%);
+            margin: unset;
+        }
+
+        .bttoreplay {
+            width: 65px;
+            height: 40px;
+            position: absolute;
+            padding: 0;
+            left: 1015px;
+            top: 30px;
+            background: #336699;
+        }
+
+        .bttowrite {
+            width: 65px;
+            height: 40px;
+            position: absolute;
+            padding: 0;
+            left: 1015px;
+            top: 80px;
+            background: #336699;
+
+        }
+
+        .bttoread {
+            width: 65px;
+            height: 40px;
+            position: absolute;
+            padding: 0;
+            left: 1015px;
+            top: 130px;
+            background: #336699;
+        }
+
+        .bttomove {
+            width: 80px;
+            height: 25px;
+            padding: 0;
+            position: absolute;
+            background-color: #445566;
+            color: #f0f0f0;
+            transform: translate(-50%, -0%);
+        }
+
+        .bttodight {
+            width: 65px;
+            height: 62px;
+            position: absolute;
+            padding: 0;
+            left: 1015px;
+            top: 612px;
+            background: #336699;
+        }
+
+        #bt25 {
+            left: 510px;
+            top: 345px;
+        }
+
+        #bt0 {
+            left: 510px;
+            top: 315px;
+        }
+
+        #bt1 {
+            left: 970px;
+            top: 0;
+        }
+
+        #bt2 {
+            left: 890px;
+            top: 0;
+        }
+
+        #bt3 {
+            left: 810px;
+            top: 0;
+        }
+
+        #bt4 {
+            left: 730px;
+            top: 0;
+        }
+
+        #bt5 {
+            left: 650px;
+            top: 0;
+        }
+
+        #bt6 {
+            left: 570px;
+            top: 0;
+        }
+
+        #bt12 {
+            left: 60px;
+            top: 0;
+        }
+
+        #bt11 {
+            left: 140px;
+            top: 0;
+        }
+
+        #bt10 {
+            left: 220px;
+            top: 0;
+        }
+
+        #bt9 {
+            left: 300px;
+            top: 0;
+        }
+
+        #bt8 {
+            left: 380px;
+            top: 0;
+        }
+
+        #bt7 {
+            left: 460px;
+            top: 0;
+        }
+
+        #bt13 {
+            left: 60px;
+            top: 675px;
+        }
+
+        #bt14 {
+            left: 140px;
+            top: 675px;
+        }
+
+        #bt15 {
+            left: 220px;
+            top: 675px;
+        }
+
+        #bt16 {
+            left: 300px;
+            top: 675px;
+        }
+
+        #bt17 {
+            left: 380px;
+            top: 675px;
+        }
+
+        #bt18 {
+            left: 460px;
+            top: 675px;
+        }
+
+        #bt19 {
+            left: 570px;
+            top: 675px;
+        }
+
+        #bt20 {
+            left: 650px;
+            top: 675px;
+        }
+
+        #bt21 {
+            left: 730px;
+            top: 675px;
+        }
+
+        #bt22 {
+            left: 810px;
+            top: 675px;
+        }
+
+        #bt23 {
+            left: 890px;
+            top: 675px;
+        }
+
+        #bt24 {
+            left: 970px;
+            top: 675px;
+        }
+
+        #btn {
+            left: 1047px;
+            top: 200px;
+            width: 68px;
+            opacity: 1;
+            text-align: center;
+
+        }
+    </style>
+
+    <div style="display: none" id="log">{{ log }}</div>
+	<div id="board" class="divboard">
+		<button type="button" class="bttoreplay" onclick="/index/">退出房间</button>
+		<button type="button" class="bttowrite" onclick="getNextStep()">下一步</button>
+		<button type="button" class="bttomove" id="bt0" value="0" onclick="tryToMove(0)">白bar</button>
+        <button type="button" class="bttomove" id="bt25" value="25" onclick="tryToMove(25)">黑bar</button>
+        <button type="button" class="bttomove" id="btn" value="25" style="height: 350px" onclick=" tryToMove(26)">
+            移<br>动<br>到<br>此<br>处<br>以<br>离<br>盘
+        </button>
+        <button type="button" class="bttomove" id="bt1" value="1" onclick="tryToMove(1)">1</button>
+        <button type="button" class="bttomove" id="bt2" value="2" onclick="tryToMove(2)">2</button>
+        <button type="button" class="bttomove" id="bt3" value="3" onclick="tryToMove(3)">3</button>
+        <button type="button" class="bttomove" id="bt4" value="4" onclick="tryToMove(4)">4</button>
+        <button type="button" class="bttomove" id="bt5" value="5" onclick="tryToMove(5)">5</button>
+        <button type="button" class="bttomove" id="bt6" value="6" onclick="tryToMove(6)">6</button>
+        <button type="button" class="bttomove" id="bt7" value="7" onclick="tryToMove(7)">7</button>
+        <button type="button" class="bttomove" id="bt8" value="8" onclick="tryToMove(8)">8</button>
+        <button type="button" class="bttomove" id="bt9" value="9" onclick="tryToMove(9)">9</button>
+        <button type="button" class="bttomove" id="bt10" value="10" onclick="tryToMove(10)">10</button>
+        <button type="button" class="bttomove" id="bt11" value="11" onclick="tryToMove(11)">11</button>
+        <button type="button" class="bttomove" id="bt12" value="12" onclick="tryToMove(12)">12</button>
+        <button type="button" class="bttomove" id="bt13" value="13" onclick="tryToMove(13)">13</button>
+        <button type="button" class="bttomove" id="bt14" value="14" onclick="tryToMove(14)">14</button>
+        <button type="button" class="bttomove" id="bt15" value="15" onclick="tryToMove(15)">15</button>
+        <button type="button" class="bttomove" id="bt16" value="16" onclick="tryToMove(16)">16</button>
+        <button type="button" class="bttomove" id="bt17" value="17" onclick="tryToMove(17)">17</button>
+        <button type="button" class="bttomove" id="bt18" value="18" onclick="tryToMove(18)">18</button>
+        <button type="button" class="bttomove" id="bt19" value="19" onclick="tryToMove(19)">19</button>
+        <button type="button" class="bttomove" id="bt20" value="20" onclick="tryToMove(20)">20</button>
+        <button type="button" class="bttomove" id="bt21" value="21" onclick="tryToMove(21)">21</button>
+        <button type="button" class="bttomove" id="bt22" value="22" onclick="tryToMove(22)">22</button>
+        <button type="button" class="bttomove" id="bt23" value="23" onclick="tryToMove(23)">23</button>
+        <button type="button" class="bttomove" id="bt24" value="24" onclick="tryToMove(24)">24</button>
+	</div>
+	<script type="text/javascript">
+        let boardLog = '';
+        let d1 = 0, d2 = 0, d3 = 0, d4 = 0;
+        let pih = 0; /*1为起点已经选择*/
+        let start = 25; /*移动起点*/
+        let usedDice = 0; /*用掉的骰子编号*/
+        let bflag, wflag;
+        let turn = 0; /*0为黑1为白*/
+        let lastw = 1, lastb = 24;/*白棋和黑棋最后的棋子所在列数,黑棋找最小白棋找最大*/
+        let canNotMove = 0;//没有可移动位置
+        // 所有棋子在终点附近模拟超距离离盘
+        //	let boardNumList = [1,9,9,9,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,10,10,10,0];
+        // 所有棋子在终点附近模拟离盘判定
+        //	let boardNumList = [0, 3, 3, 3, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 4, 4,4,0];
+        // 所有棋子在起点附近模拟吃子
+        //  let boardNumList = [0 ,4,4,4,2,2,2,2,2,2,2,2,2,1,1,1,1,1,1,1,1,1,3,3,3,0];
+        //多个棋子在bar区，返场+攻击
+        //  let boardNumList = [3, 4, 4, 4, 0, 2, 4, 2, 2, 2, 2, 2, 0, 1, 1, 0, 1, 1, 1, 0, 0, 2, 5, 3, 5, 2];
+          let boardNumList = [0, 4, 0, 0, 0, 0, 9, 0, 5, 0, 0, 0, 10, 9, 0, 0, 0, 6, 0, 10, 0, 0, 0, 0, 3, 0];
+        //let boardNumList = [0, 2, 1, 0, 0, 0, 7, 0, 5, 0, 0, 0, 10, 9, 0, 0, 0, 4, 0, 10, 0, 0, 1, 0, 1, 4];
+        let tops = [100, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 645, 645, 645, 645, 645, 645, 645, 645, 645, 645, 645, 645, 410];
+        let left = [512, 970, 888, 806, 720, 640, 560, 470, 387, 305, 218, 137, 57, 57, 137, 218, 305, 387, 470, 560, 640, 720, 806, 888, 970, 512];
+        updateBoard();
+        //每次移动后调用删除所有pp（适用于单人模式不刷新html）
+		function delpp(){
+			var element,pElements = document.getElementsByTagName('p');
+			while ((pElements.length>0)){
+				element = pElements[0];
+				element.parentElement.removeChild(element);
+			}
+		}
+        //每次移动后调用删除所有骰子（适用于单人模式不刷新html）
+		function delh1(){
+			var element,pElements = document.getElementsByTagName('h1');
+			while ((pElements.length>0)){
+				element = pElements[0];
+				element.parentElement.removeChild(element);
+			}
+		}
+        //根据boardNumList信息渲染棋盘生成棋子
+		function updateBoard() {
+            boardLog =boardLog + boardNumList.join(",") + ",";
+            bflag = wflag = 0;
+            lastw = 0;
+            lastb = 100;
+            canNotMove = 0;
+            delpp();
+            let paraDiv = document.getElementById("board");
+            for (let idx = 0; idx < boardNumList.length; idx++) {
+                let num = boardNumList[idx];
+                if (num === 0) {/* 如果没有棋子*/
+
+                } else if (num % 2 === 0) {/*如果为黑棋*/
+
+                    lastb = lastb > idx ? idx : lastb;
+                    for (let i = 0; i < num / 2; i++) {
+                        let newp = document.createElement("p");
+                        newp.setAttribute("class", "pp");
+                        if (idx <= 12) {
+                            newp.style.top = (tops[idx] + i * 30).toString() + 'px';
+                        } else {
+                            newp.style.top = (tops[idx] - i * 30).toString() + 'px';
+                        }
+                        newp.style.left = (left[idx]).toString() + 'px';
+                        newp.style.background = "url({% static 'img/bg-black.png' %})round";
+                        paraDiv.appendChild(newp);
+                        bflag++;
+                    }
+                } else {/*如果为白棋*/
+                    lastw = lastw < idx ? idx : lastw;
+                    for (let i = 0; i < num / 2; i++) {
+                        let newp = document.createElement("p");
+                        newp.setAttribute("class", "pp");
+                        if (idx <= 12) {
+                            newp.style.top = (tops[idx] + i * 30).toString() + "px";
+                        } else {
+                            newp.style.top = (tops[idx] - i * 30).toString() + "px";
+                        }
+                        newp.style.left = (left[idx]).toString() + "px";
+                        newp.style.background = "url({% static 'img/bg-white.png' %})round";
+                        paraDiv.appendChild(newp);
+                        wflag++;
+                    }
+                }
+            }
+            if (bflag === 0 || wflag === 0) {
+                score();
+            }
+        }
+        //投出骰子渲染棋盘
+
+        //得分函数 返回得分
+		function score(){
+			let score;
+			if(bflag == 0){
+				score = wflag;
+				if(lastw > 18){
+					score = wflag * 3;
+				}
+				if(wflag == 15){
+					score = wflag * 2;
+				}
+                if(score != 0) {
+                    alert("black胜利，得分为" + score + "。");
+                }
+			}else{
+				score = bflag;
+				if(lastb < 7){
+					score = bflag * 3;
+				}
+				if(bflag == 15){
+					score = 30;
+				}
+                if(score != 0 ) {
+                    alert("white胜利，得分为" + score + "。");
+                }
+            }
+		}
+	</script>
+{% endblock %}
+{% block js %}
+    <script>
+        //处理数据
+        var myboardLog = []
+        function processLog(){
+            str123 = document.getElementById('log').innerText;
+            console.log(str123);
+            let arr = str123.split(',');
+             myboardLog = arr.map(function(num) {
+                 return parseInt(num);
+             });
+        }
+        processLog();
+        function getNextStep(){
+            if(myboardLog.length === 0){
+                alert("对局终止");
+            }else {
+                boardNumList = myboardLog.splice(0,26);
+                updateBoard();
+            }
+        }
+    </script>
+{% endblock %}
+

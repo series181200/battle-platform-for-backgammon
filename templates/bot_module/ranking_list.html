@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% block title %}bot分数排行榜{% endblock %}
+{% block content %}
+    <div class="container" style="background: #adadad;opacity: 0.9;">
+        <table class="table table-bordered">
+            <thead>
+            <tr>
+                <th style="width: 10%">排名</th>
+                <th style="width: 10%">所属用户</th>
+                <th style="width: 50%">描述</th>
+                <th style="width: 10%">分数</th>
+            </tr>
+            </thead>
+            <tbody>
+            {% for obj in queryset %}
+                <tr>
+                    <td>{{ forloop.counter }}</td>
+                    <td>{{ obj.account.username }}</td>
+                    <td>{{ obj.botName }}</td>
+                    <td>{{ obj.score }}</td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+
+{% endblock %}
+{% block js %}
+
+
+{% endblock %}

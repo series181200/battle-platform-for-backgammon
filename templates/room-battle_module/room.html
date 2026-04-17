@@ -1,0 +1,71 @@
+{% extends 'base.html' %}
+{% block title %}
+    游戏房间
+{% endblock %}
+
+{% block content %}
+
+    <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
+    <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+
+    <div id="room_id" style="display: none">{{ obj.id }}</div>
+    <div class="container" style="background: #adadad;opacity: 0.9;">
+        {% if obj.mode == 1 %}
+            <div style="float: right;width: 300px;height: 100%"><a class="btn btn-primary" href="/single-mode/{{ obj.id }}/">开始游戏</a></div>
+
+        {% endif %}
+
+        {% if obj.mode == 2 %}
+            <form id="formData" class="form-horizontal" action="/manvsbot-mode/{{ obj.id }}/" method="post">
+            {% csrf_token %}
+            <div class="form-group">
+                <label class="control-label col-lg-2">Bot选择</label>
+                <div class="col-lg-9">
+                    <select name="bot_id" class="form-control select2">
+                        {% for bot in queryset %}
+                            <option value={{ bot.id }}>{{ bot }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+            </div>
+            <button class="btn btn-success" type="submit" style="float: right" >开始游戏</button>
+
+            </form>
+        {% endif %}
+        {% if obj.mode == 3 %}
+            <form id="formData" class="form-horizontal" action="/botvsbot-mode/{{ obj.id }}/" method="post">
+            {% csrf_token %}
+            <div class="form-group">
+                <label class="control-label col-lg-2">Bot选择</label>
+                <div class="col-lg-9">
+                    <select name="bot_id1" class="form-control select2">
+                        {% for bot in queryset %}
+                            <option value={{ bot.id }}>{{ bot }}</option>
+                        {% endfor %}
+                    </select>
+                    <select name="bot_id2" class="form-control select2">
+                        {% for bot in queryset %}
+                            <option value={{ bot.id }}>{{ bot }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+            </div>
+            <button class="btn btn-success" type="submit" style="float: right">开始游戏</button>
+
+            </form>
+        {% endif %}
+
+        {% if obj.mode == 4 %}
+            <span>player1:</span>
+            <div>{{ obj.player1_account }}</div>
+            <span>player2:</span>
+            <div>{{ obj.player2_account }}</div>
+            <a class="btn btn-primary" style="float: right" href="/battle-mode/{{ obj.id }}/">开始游戏</a>
+        {% endif %}
+    </div>
+{% endblock %}
+{% block js %}
+<script>
+        $('.select2').select2();
+    </script>
+{% endblock %}

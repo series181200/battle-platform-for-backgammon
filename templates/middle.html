@@ -1,0 +1,25 @@
+{% extends 'css_js.html' %}
+{% load static %}
+{% block content %}
+     <div class="container d-flex align-items-center no-padding">
+                    <div class="col">
+                        <div class="row cols-xs-space align-items-center text-center text-md-left justify-content-center">
+                            <div class="col-7">
+                                <div class="text-center mt-5">
+                                    <img src="{% static 'img/bg-title_board.png' %}" style="width: 400px;"
+                                         class="img-fluid animated"
+                                         data-animation-in="jackInTheBox" data-animation-delay="1000">
+                                    <h2 class="heading display-4 font-weight-400 text-white mt-5 animated"
+                                        data-animation-in="fadeInUp" data-animation-delay="2000">
+                                    <span class="font-weight-700">您已注册成功
+                                    </h2>
+                                    <p class="lead text-white mt-3 lh-180 c-white animated" data-animation-in="fadeInUp"
+                                       data-animation-delay="2500">
+                                        <a href="/login/">点击返回登录页面</a>
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+{% endblock %}

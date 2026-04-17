@@ -1,0 +1,49 @@
+{% extends 'base.html' %}
+{% block title %}对局记录{% endblock %}
+{% block css %}{% endblock %}
+{% block content %}
+    <div class="container" style="background: #adadad;opacity: 0.9;">
+    <!-- 对局列表-->
+        <table class="table table-bordered">
+            <thead>
+            <tr>
+                <th>ID</th>
+                <th>玩家1</th>
+                <th>玩家2</th>
+                <th>对局时间</th>
+                <th>操作</th>
+            </tr>
+            </thead>
+            <tbody>
+            {% for obj in queryset %}
+                <tr>
+                    <td>{{ obj.id }}</td>
+                    <td>{{ obj.player1 }}</td>
+                    <td>{{ obj.player2 }}</td>
+                    <td>{{ obj.c_time }}</td>
+                    <td>
+                        <a class="btn btn-primary" href="/open/replay/{{ obj.id }}/">查看</a>
+                    </td>
+
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+        <!-- 分页器-->
+        <div class="clearfix" style="position: relative">
+            <ul class="pagination" style="position: absolute;left:50%;transform: translate(-50%,0)">
+                {{ page_string }}
+                <li>
+                    <form style="float: left;margin-left: -1px" method="get">
+                        <input name="page"
+                               style="position: relative;float: left;display: inline-block;width: 80px;border-radius: 0;"
+                               type="text" class="form-control" placeholder="页码"
+                        >
+                        <button style="border-radius: 0" class="btn btn-default" type="submit">跳转</button>
+                    </form>
+                </li>
+            </ul>
+        </div>
+    </div>
+{% endblock %}
+{% block js %}{% endblock %}

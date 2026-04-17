@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+{% block title %}Bot管理{% endblock %}
+{% block content %}
+    <div class="container" style="background: #adadad;opacity: 0.9;">
+        <a class="btn btn-primary" href="/bot/create/">新建bot</a>
+        <table class="table table-bordered">
+            <thead>
+            <tr>
+                <th style="width: 10%">ID</th>
+                <th style="width: 50%">描述</th>
+                <th style="width: 10%">操作</th>
+            </tr>
+            </thead>
+            <tbody>
+            {% for obj in queryset %}
+                <tr>
+                    <td>{{ obj.id }}</td>
+                    <td>{{ obj.botName }}</td>
+                    <td>
+                        <a class="btn btn-primary" href="/edit/{{ obj.id }}/bot/">编辑</a>
+                        <a class="btn btn-danger" href="/delete/{{ obj.id }}/bot/">删除</a>
+                    </td>
+
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    <div style="color:white;font-size:20px;width: 65%;margin-left: 300px;">
+        西洋双陆棋bot设计规则：bot程序按照python标准库input()、output()函数与平台交互。程序获得输入为：以空白符间隔的包含29个数字，前26位为26个区域内棋子数目（奇数为白棋/偶数为黑棋），其中1和26位分别为白色bar、黑色bar区，27、28位为随机产生的两个骰子，29位为当前轮到什么颜色（1为白0为黑）。程序应输出以空白符间隔的决策例如”1 2 3 1“表示将第1列棋子向目的地移动2格后将第3列棋子向目的地移动1格。
+    </div>
+{% endblock %}
+{% block js %}
+
+
+{% endblock %}

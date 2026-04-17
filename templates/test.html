@@ -1,0 +1,967 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>西洋双陆棋</title>
+    <style>
+        div {
+            width: 1100px;
+            height: 700px;
+            background: url(board.png) round;
+            position: relative;
+        }
+
+        .pp {
+            width: 60px;
+            height: 60px;
+            padding: 0;
+            border: none;
+            position: absolute;
+            transform: translate(-50%, -50%);
+        }
+
+        h1 {
+            width: 60px;
+            height: 60px;
+            padding: 0;
+            border: none;
+            position: absolute;
+            transform: translate(-50%, -50%);
+        }
+
+        .bttoreplay {
+            width: 65px;
+            height: 40px;
+            position: absolute;
+            padding: 0;
+            left: 1015px;
+            top: 30px;
+            background: #336699;
+        }
+
+        .bttowrite {
+            width: 65px;
+            height: 40px;
+            position: absolute;
+            padding: 0;
+            left: 1015px;
+            top: 80px;
+            background: #336699;
+
+        }
+
+        .bttoread {
+            width: 65px;
+            height: 40px;
+            position: absolute;
+            padding: 0;
+            left: 1015px;
+            top: 130px;
+            background: #336699;
+        }
+
+        .bttomove {
+            width: 80px;
+            height: 25px;
+            padding: 0;
+            position: absolute;
+            background-color: #445566;
+            color: #f0f0f0;
+            transform: translate(-50%, -0%);
+        }
+
+        .bttodight {
+            width: 65px;
+            height: 62px;
+            position: absolute;
+            padding: 0;
+            left: 1015px;
+            top: 612px;
+            border: none;
+            background: #336699;
+        }
+
+        #bt25 {
+            left: 510px;
+            top: 345px;
+        }
+
+        #bt0 {
+            left: 510px;
+            top: 315px;
+        }
+
+        #bt1 {
+            left: 970px;
+            top: 0;
+        }
+
+        #bt2 {
+            left: 890px;
+            top: 0;
+        }
+
+        #bt3 {
+            left: 810px;
+            top: 0;
+        }
+
+        #bt4 {
+            left: 730px;
+            top: 0;
+        }
+
+        #bt5 {
+            left: 650px;
+            top: 0;
+        }
+
+        #bt6 {
+            left: 570px;
+            top: 0;
+        }
+
+        #bt12 {
+            left: 60px;
+            top: 0;
+        }
+
+        #bt11 {
+            left: 140px;
+            top: 0;
+        }
+
+        #bt10 {
+            left: 220px;
+            top: 0;
+        }
+
+        #bt9 {
+            left: 300px;
+            top: 0;
+        }
+
+        #bt8 {
+            left: 380px;
+            top: 0;
+        }
+
+        #bt7 {
+            left: 460px;
+            top: 0;
+        }
+
+        #bt13 {
+            left: 60px;
+            top: 675px;
+        }
+
+        #bt14 {
+            left: 140px;
+            top: 675px;
+        }
+
+        #bt15 {
+            left: 220px;
+            top: 675px;
+        }
+
+        #bt16 {
+            left: 300px;
+            top: 675px;
+        }
+
+        #bt17 {
+            left: 380px;
+            top: 675px;
+        }
+
+        #bt18 {
+            left: 460px;
+            top: 675px;
+        }
+
+        #bt19 {
+            left: 570px;
+            top: 675px;
+        }
+
+        #bt20 {
+            left: 650px;
+            top: 675px;
+        }
+
+        #bt21 {
+            left: 730px;
+            top: 675px;
+        }
+
+        #bt22 {
+            left: 810px;
+            top: 675px;
+        }
+
+        #bt23 {
+            left: 890px;
+            top: 675px;
+        }
+
+        #bt24 {
+            left: 970px;
+            top: 675px;
+        }
+
+        #btn {
+            left: 1047px;
+            top: 200px;
+            width: 68px;
+            opacity: 1;
+            text-align: center;
+
+        }
+    </style>
+
+</head>
+<body>
+<p class="pp" style="display: none"></p>
+<h2>测试一些</h2>
+<div id="board">
+    <button type="button" class="bttoreplay" onclick="">回放</button>
+    <button type="button" class="bttowrite" onclick="">输出信息</button>
+    <button type="button" class="bttoread" onclick="">获得决策</button>
+    <button type="button" class="bttodight" onclick="dight()">投骰子</button>
+    <button type="button" class="bttomove" id="btn" value="25" style="height: 350px" onclick=" tryToMove(26)">
+        移<br>动<br>到<br>此<br>处<br>以<br>离<br>盘
+    </button>
+    <button type="button" class="bttomove" id="bt0" value="0" onclick=" tryToMove(0)">白bar</button>
+    <button type="button" class="bttomove" id="bt1" value="1" onclick="tryToMove(1)">1</button>
+    <button type="button" class="bttomove" id="bt2" value="2" onclick="tryToMove(2)">2</button>
+    <button type="button" class="bttomove" id="bt3" value="3" onclick="tryToMove(3)">3</button>
+    <button type="button" class="bttomove" id="bt4" value="4" onclick="tryToMove(4)">4</button>
+    <button type="button" class="bttomove" id="bt5" value="5" onclick="tryToMove(5)">5</button>
+    <button type="button" class="bttomove" id="bt6" value="6" onclick="tryToMove(6)">6</button>
+    <button type="button" class="bttomove" id="bt7" value="7" onclick="tryToMove(7)">7</button>
+    <button type="button" class="bttomove" id="bt8" value="8" onclick="tryToMove(8)">8</button>
+    <button type="button" class="bttomove" id="bt9" value="9" onclick="tryToMove(9)">9</button>
+    <button type="button" class="bttomove" id="bt10" value="10" onclick="tryToMove(10)">10</button>
+    <button type="button" class="bttomove" id="bt11" value="11" onclick="tryToMove(11)">11</button>
+    <button type="button" class="bttomove" id="bt12" value="12" onclick="tryToMove(12)">12</button>
+    <button type="button" class="bttomove" id="bt13" value="13" onclick="tryToMove(13)">13</button>
+    <button type="button" class="bttomove" id="bt14" value="14" onclick="tryToMove(14)">14</button>
+    <button type="button" class="bttomove" id="bt15" value="15" onclick="tryToMove(15)">15</button>
+    <button type="button" class="bttomove" id="bt16" value="16" onclick="tryToMove(16)">16</button>
+    <button type="button" class="bttomove" id="bt17" value="17" onclick="tryToMove(17)">17</button>
+    <button type="button" class="bttomove" id="bt18" value="18" onclick="tryToMove(18)">18</button>
+    <button type="button" class="bttomove" id="bt19" value="19" onclick="tryToMove(19)">19</button>
+    <button type="button" class="bttomove" id="bt20" value="20" onclick="tryToMove(20)">20</button>
+    <button type="button" class="bttomove" id="bt21" value="21" onclick="tryToMove(21)">21</button>
+    <button type="button" class="bttomove" id="bt22" value="22" onclick="tryToMove(22)">22</button>
+    <button type="button" class="bttomove" id="bt23" value="23" onclick="tryToMove(23)">23</button>
+    <button type="button" class="bttomove" id="bt24" value="24" onclick="tryToMove(24)">24</button>
+    <button type="button" class="bttomove" id="bt25" value="25" onclick="tryToMove(25)">黑bar</button>
+</div>
+<script type="text/javascript">
+    let d1 = 0, d2 = 0, d3 = 0, d4 = 0;
+    let pih = 0; /*1为起点已经选择*/
+    let start = 25; /*移动起点*/
+    let usedDice = 0; /*用掉的骰子编号*/
+    let bflag, wflag;
+    let turn = 1; /*0为黑1为白*/
+    let lastw = 1, lastb = 24;/*白棋和黑棋最后的棋子所在列数,黑棋找最小白棋找最大*/
+    let canNotMove = 0;//没有可移动位置
+    // 所有棋子在终点附近模拟超距离离盘
+    //	let boardNumList = [1,9,9,9,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,10,10,10,0];
+    // 所有棋子在终点附近模拟离盘判定
+    //	let boardNumList = [0, 3, 3, 3, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 4, 4,4,0];
+    // 所有棋子在起点附近模拟吃子
+    //  let boardNumList = [0 ,4,4,4,2,2,2,2,2,2,2,2,2,1,1,1,1,1,1,1,1,1,3,3,3,0];
+    //多个棋子在bar区，返场+攻击
+    // let boardNumList = [3, 4, 4, 4, 0, 2, 4, 2, 2, 2, 2, 2, 0, 1, 1, 0, 1, 1, 1, 0, 0, 2, 5, 3, 5, 0];
+    let boardNumList = [0, 4, 0, 0, 0, 0, 9, 0, 5, 0, 0, 0, 10, 9, 0, 0, 0, 6, 0, 10, 0, 0, 0, 0, 3, 0];
+    let tops = [60, 40, 40, 40, 40, 40, 40, 40, 40, 40, 40, 40, 40, 630, 630, 630, 630, 630, 630, 630, 630, 630, 630, 630, 630, 380];
+    let left = [512, 970, 888, 806, 720, 640, 560, 470, 387, 305, 218, 137, 57, 57, 137, 218, 305, 387, 470, 560, 640, 720, 806, 888, 970, 512];
+    updateBoard();
+
+    function delpp() {
+        let element, pElements = document.getElementsByTagName('p');
+        while ((pElements.length > 0)) {
+            element = pElements[0];
+            element.parentElement.removeChild(element);
+        }
+    }
+
+    function delh1() {
+        let element, pElements = document.getElementsByTagName('h1');
+        while ((pElements.length > 0)) {
+            element = pElements[0];
+            element.parentElement.removeChild(element);
+        }
+    }
+
+    function updateBoard() {
+
+        bflag = wflag = 0;
+        lastw = 0;
+        lastb = 100;
+        canNotMove = 0;
+        delpp();
+        let paraDiv = document.getElementById("board");
+        for (let idx = 0; idx < boardNumList.length; idx++) {
+            let num = boardNumList[idx];
+            if (num === 0) {/* 如果没有棋子*/
+
+            } else if (num % 2 === 0) {/*如果为黑棋*/
+
+                lastb = lastb > idx ? idx : lastb;
+                for (let i = 0; i < num / 2; i++) {
+                    let newp = document.createElement("p");
+                    newp.setAttribute("class", "pp");
+                    if (idx <= 12) {
+                        newp.style.top = (tops[idx] + i * 30).toString() + 'px';
+                    } else {
+                        newp.style.top = (tops[idx] - i * 30).toString() + 'px';
+                    }
+                    newp.style.left = (left[idx]).toString() + 'px';
+                    newp.style.background = "url(black.png)round";
+                    paraDiv.appendChild(newp);
+                    bflag++;
+                }
+            } else {/*如果为白棋*/
+                lastw = lastw < idx ? idx : lastw;
+                for (let i = 0; i < num / 2; i++) {
+                    let newp = document.createElement("p");
+                    newp.setAttribute("class", "pp");
+                    if (idx <= 12) {
+                        newp.style.top = (tops[idx] + i * 30).toString() + "px";
+                    } else {
+                        newp.style.top = (tops[idx] - i * 30).toString() + "px";
+                    }
+                    newp.style.left = (left[idx]).toString() + "px";
+                    newp.style.background = "url(white.png)round";
+                    paraDiv.appendChild(newp);
+                    wflag++;
+                }
+            }
+        }
+        if (bflag === 0 || wflag === 0) {
+            score();
+        }
+    }
+
+    function dight() {
+        if (pih === 1) {
+            alert("请先放下棋子");
+            return;
+        }
+
+        updateBoard();
+        delh1();
+        if (turn) {					/*交替行棋*/
+            turn = 0;
+        } else {
+            turn = 1;
+        }
+
+        let paraDiv = document.getElementById("board");
+        let dice1 = document.createElement("h1");
+        let dice2 = document.createElement("h1");
+
+        dice1.setAttribute("id", "d1");
+        dice2.setAttribute("id", "d2");
+        d1 = Math.floor(Math.random() * 6) + 1;
+        d2 = Math.floor(Math.random() * 6) + 1;
+        //d1 = 1;
+        // d2 = 4;
+        if (d1 === d2) {
+            d3 = d1;
+            d4 = d1;
+            let dice3 = document.createElement("h1");
+            let dice4 = document.createElement("h1");
+            dice3.setAttribute("id", "d3");
+            dice4.setAttribute("id", "d4");
+            switch (d2) {
+                case 1: {
+                    dice3.style.left = '1079px';
+                    dice3.style.top = '548px';
+                    dice3.style.background = "url(di1.png)";
+                    paraDiv.appendChild(dice3);
+                    dice4.style.left = '1079px';
+                    dice4.style.top = '484px';
+                    dice4.style.background = "url(di1.png)";
+                    paraDiv.appendChild(dice4);
+                    break;
+                }
+                case 2: {
+                    dice3.style.left = '1079px';
+                    dice3.style.top = '548px';
+                    dice3.style.background = "url(di2.png)";
+                    paraDiv.appendChild(dice3);
+                    dice4.style.left = '1079px';
+                    dice4.style.top = '484px';
+                    dice4.style.background = "url(di2.png)";
+                    paraDiv.appendChild(dice4);
+                    break;
+                }
+                case 3: {
+                    dice3.style.left = '1079px';
+                    dice3.style.top = '548px';
+                    dice3.style.background = "url(di3.png)";
+                    paraDiv.appendChild(dice3);
+                    dice4.style.left = '1079px';
+                    dice4.style.top = '484px';
+                    dice4.style.background = "url(di3.png)";
+                    paraDiv.appendChild(dice4);
+                    break;
+                }
+                case 4: {
+                    dice3.style.left = '1079px';
+                    dice3.style.top = '548px';
+                    dice3.style.background = "url(di4.png)";
+                    paraDiv.appendChild(dice3);
+                    dice4.style.left = '1079px';
+                    dice4.style.top = '484px';
+                    dice4.style.background = "url(di4.png)";
+                    paraDiv.appendChild(dice4);
+                    break;
+                }
+                case 5: {
+                    dice3.style.left = '1079px';
+                    dice3.style.top = '548px';
+                    dice3.style.background = "url(di5.png)";
+                    paraDiv.appendChild(dice3);
+                    dice4.style.left = '1079px';
+                    dice4.style.top = '484px';
+                    dice4.style.background = "url(di5.png)";
+                    paraDiv.appendChild(dice4);
+                    break;
+                }
+                case 6: {
+                    dice3.style.left = '1079px';
+                    dice3.style.top = '548px';
+                    dice3.style.background = "url(di6.png)";
+                    paraDiv.appendChild(dice3);
+                    dice4.style.left = '1079px';
+                    dice4.style.top = '484px';
+                    dice4.style.background = "url(di6.png)";
+                    paraDiv.appendChild(dice4);
+                }
+            }
+        }
+        switch (d1) {
+            case 1: {
+                dice1.style.left = '1015px';
+                dice1.style.top = '548px';
+                dice1.style.background = "url(di1.png)";
+                paraDiv.appendChild(dice1);
+                break;
+            }
+            case 2: {
+                dice1.style.left = '1015px';
+                dice1.style.top = '548px';
+                dice1.style.background = "url(di2.png)";
+                paraDiv.appendChild(dice1);
+                break;
+            }
+            case 3: {
+                dice1.style.left = '1015px';
+                dice1.style.top = '548px';
+                dice1.style.background = "url(di3.png)";
+                paraDiv.appendChild(dice1);
+                break;
+            }
+            case 4: {
+                dice1.style.left = '1015px';
+                dice1.style.top = '548px';
+                dice1.style.background = "url(di4.png)";
+                paraDiv.appendChild(dice1);
+                break;
+            }
+            case 5: {
+                dice1.style.left = '1015px';
+                dice1.style.top = '548px';
+                dice1.style.background = "url(di5.png)";
+                paraDiv.appendChild(dice1);
+                break;
+            }
+            case 6: {
+                dice1.style.left = '1015px';
+                dice1.style.top = '548px';
+                dice1.style.background = "url(di6.png)";
+                paraDiv.appendChild(dice1);
+            }
+        }
+        switch (d2) {
+            case 1: {
+                dice2.style.left = '1015px';
+                dice2.style.top = '484px';
+                dice2.style.background = "url(di1.png)";
+                paraDiv.appendChild(dice2);
+                break;
+            }
+            case 2: {
+                dice2.style.left = '1015px';
+                dice2.style.top = '484px';
+                dice2.style.background = "url(di2.png)";
+                paraDiv.appendChild(dice2);
+                break;
+            }
+            case 3: {
+                dice2.style.left = '1015px';
+                dice2.style.top = '484px';
+                dice2.style.background = "url(di3.png)";
+                paraDiv.appendChild(dice2);
+                break;
+            }
+            case 4: {
+                dice2.style.left = '1015px';
+                dice2.style.top = '484px';
+                dice2.style.background = "url(di4.png)";
+                paraDiv.appendChild(dice2);
+                break;
+            }
+            case 5: {
+                dice2.style.left = '1015px';
+                dice2.style.top = '484px';
+                dice2.style.background = "url(di5.png)";
+                paraDiv.appendChild(dice2);
+                break;
+            }
+            case 6: {
+                dice2.style.left = '1015px';
+                dice2.style.top = '484px';
+                dice2.style.background = "url(di6.png)";
+                paraDiv.appendChild(dice2);
+            }
+
+        }
+        if (isNoPlaceToBack()) {
+            alert("没有位置可以返回，请让对方掷骰子");
+            canNotMove = 1;
+        }
+    }
+
+    function changeBtColor(tag) {
+        if (pih === 0) {
+            tag.style.color = '#445566';
+            tag.style.background = '#f0f0f0';
+        } else {
+            tag.style.color = '#f0f0f0';
+            tag.style.background = '#445566';
+        }
+    }
+
+    function tryToMove(index) {
+        let id = `bt${index}`;
+        let tag = document.getElementById(id);
+
+        if (canNotMove) {
+            alert("无棋可走,让对方掷骰子");
+            return;
+        }
+        //手中没棋子
+        if (pih === 0) {
+            //bar区没棋子
+            if (boardNumList[0] === 0 && boardNumList[25] === 0) {
+                //如果bar区没有棋子
+                if (index === 26) {
+                    alert("该位置的棋子已经离盘。");
+                } else if (boardNumList[index] === 0) {
+                    alert("该位置没有棋子。");
+                } else if (boardNumList[index] % 2 !== turn) {
+                    alert("该对方行棋了。");
+                } else {  //选择成功了
+                    changeBtColor(tag);
+                    start = index;
+                    pih = 1;
+                }
+            } else if ((turn === 1 && boardNumList[0] !== 0 && index !== 0) || (turn === 0 && boardNumList[25] !== 0 && index !== 25)) {
+                alert("选择不合理，请检查bar区是否有棋子或确认自己的执棋颜色");
+            } else {
+                if (index === 26) {
+                    alert("该位置的棋子已经离盘。");
+                } else if (boardNumList[index] === 0) {
+                    alert("该位置没有棋子。");
+                } else if (boardNumList[index] % 2 !== turn) {
+                    alert("该对方行棋了。");
+                } else {//选择成功了
+                    start = index;
+                    changeBtColor(tag)
+                    pih = 1;
+
+                }
+            }
+        } else {
+
+            if (start === index) {
+                changeBtColor(tag);
+                pih = 0;
+                return;
+            }
+            if (index === 0 || index === 25) {
+                alert("不能移动到bar区");
+                return;
+            }
+            usedDice = move(start, index);
+            if (usedDice) {   //成功移动了
+                //颜色复原
+                let start_id = `bt${start}`;
+                let start_tag = document.getElementById(start_id)
+                changeBtColor(start_tag);
+                pih = 0;
+                //start = 25;
+                updateBoard();
+                let ele;
+                switch (usedDice) {
+                    case 1 : {
+                        ele = document.getElementById("d1");
+                        ele.remove();
+                        break;
+                    }
+                    case 2 : {
+                        ele = document.getElementById("d2");
+                        ele.remove();
+                        break;
+                    }
+                    case 3 : {
+                        ele = document.getElementById("d3");
+                        ele.remove();
+                        break;
+                    }
+                    case 4 : {
+                        ele = document.getElementById("d4");
+                        ele.remove();
+                    }
+                }
+
+
+            } else {
+                alert("移动不合理");
+            }
+        }
+    }
+
+    function isNoPlaceToBack() { /* 没有可以返场的位置了*/
+        if (boardNumList[0] === 0 && boardNumList[25] === 0) {
+            return 0;
+        }
+        if (turn === 0 && boardNumList[25] !== 0) {//如果回合为黑且黑bar有棋子
+            if (d1 === d2) { //回合为黑且黑bar有棋子-骰子相等
+                if (boardNumList[d1] % 2 === 1 && boardNumList[d1] > 1) {
+                    //可以走到的位置有大于一个的白棋-骰子相等-回合为黑且黑bar有棋子
+                    return 1;
+                }
+            } else {
+                if ((boardNumList[d1] % 2 === 1 && boardNumList[d1] > 1) && boardNumList[d2] % 2 === 1 && boardNumList[d2] > 1) {
+                    //可以走到的位置有大于一个的白棋-骰子不相等-回合为黑且黑bar有棋子
+                    return 1;
+                }
+            }
+            return 0;
+        } else if (turn === 1 && boardNumList[0] !== 0) {//回合为白且白bar有棋子
+            if (d1 === d2) {//骰子相等-回合为白且白bar有棋子
+                if (boardNumList[25 - d1] % 2 === 0 && boardNumList[25 - d1] > 2) {
+                    //可以走到的位置有大于一个的黑子-骰子相等-回合为白且白bar有棋子
+                    return 1;
+                }
+            } else {//骰子不相等-回合为白且白bar有棋子
+                if ((boardNumList[25 - d1] % 2 === 0 && boardNumList[25 - d1] > 2) && (boardNumList[25 - d2] % 2 === 0 && boardNumList[25 - d2] > 2)) {
+                    //可以走到的位置有大于一个的黑子-骰子不相等-回合为白且白bar有棋子
+                    return 1;
+                }
+            }
+            return 0;
+        }
+        return 0;
+    }
+
+    function move_type(sn, en) {/*1为正常移动 2为吃子移动 0为无法移动*/
+        if (en === 0) {//目的地无棋子
+            return 1;
+        } else {
+            if (sn % 2 === en % 2) {//目的地有棋子但是同色
+                return 1;
+            } else {//目的地有棋子但是不同色
+                if (en < 3) {
+                    return 2;
+                }
+            }
+        }
+        return 0;
+    }
+
+    function canMoveOut() {/*true为可以离盘*/
+        return (turn === 0 && lastb >= 19 && boardNumList[25] === 0) || (turn === 1 && lastw <= 6 && boardNumList[0] === 0);
+    }
+
+    //直接复用
+    function lastIsOver() {/*最后的棋子与终点的距离都小于最小的骰子 最后的棋子走最小的步数都会超过终点 返回最小的没有用过的骰子 3即为都一样0为不满足*/
+        let small;
+        let num1 = [d1, d2, d3, d4];
+        let num = num1.slice();
+        for (let i = 0; i < num.length; i++) {
+
+            if (num[i] === 0) {
+                num[i] = 999;
+            }
+        }
+        let smallId = 0;
+        small = Math.min.apply(null, num);
+        switch (small) {
+            case d1: {
+                smallId = 1;
+                break;
+            }
+            case d2: {
+                smallId = 2
+                break;
+            }
+            case d3: {
+                smallId = 3;
+                break;
+            }
+            case d4: {
+                smallId = 4;
+                break;
+            }
+        }
+        if (turn === 0) {
+            if (parseInt(lastb) + parseInt(small) > 25) {
+                return smallId;
+            }
+        } else {
+            if (parseInt(lastw) - parseInt(small) < 0) {
+                return smallId;
+            }
+        }
+        return 0;
+    }
+
+    function pieceLeft(l) {
+        if (turn === 0) {
+            boardNumList[l] -= 2;
+        } else {
+            if (boardNumList[l] === 1) {
+                boardNumList[l] = 0;
+            } else {
+                boardNumList[l] -= 2;
+            }
+        }
+    }
+
+    function pieceCome(l) {
+        if (turn === 0) {
+            boardNumList[l] += 2;
+        } else {
+            if (boardNumList[l] === 0) {
+                boardNumList[l] = 1;
+            } else {
+                boardNumList[l] += 2;
+            }
+        }
+    }
+
+    function hit(s, e) {
+        if (turn === 0) {
+            boardNumList[s] -= 2;
+            boardNumList[e] = 2;
+            if (boardNumList[0] === 0) {
+                boardNumList[0] = 1;
+            } else {
+                boardNumList[0] += 2;
+            }
+        } else {
+            if (boardNumList[s] === 1) {
+                boardNumList[s] = 0;
+                boardNumList[e] = 1;
+                boardNumList[25] += 2;
+            } else {
+                boardNumList[s] -= 2;
+                boardNumList[e] = 1;
+                boardNumList[25] += 2;
+            }
+        }
+    }
+
+    function move(s, e) {     //返回值为用掉的骰子的编号
+
+        if (turn === 0) {
+            if (e < s && s !== 25) {		//黑棋回合倒着走但是不是返场操作
+                return 0;
+            }
+        }
+        if (turn === 1) {     //白棋回合倒着走但不是返场操作也不是离盘操作
+            if (e > s && s !== 0 && e !== 26) {
+                return 0;
+            }
+        }
+
+
+        let step = Math.abs(e - s);
+        if (turn === 1 && s === 0) {  /*白子放回*/
+            step = Math.abs(e - 25);
+        }
+        if (turn === 1 && e === 26) {/*白子离盘*/
+            step = Math.abs(0 - s);
+        }
+        if (turn === 0 && s === 25) {//黑子放回
+            step = Math.abs(e - 0);
+        }
+        if (turn === 0 && e === 26) {//黑子离盘
+            step = Math.abs(25 - s);
+        }
+
+        if (e === 26) {//如果目标为离盘
+            if (canMoveOut()) {
+                let tem = lastIsOver();
+
+                if (tem) {
+                    //超距离离盘
+                    if (tem === 1) {
+                        pieceLeft(s);
+                        d1 = 0;
+                        return tem;
+                    }
+                    if (tem === 2) {
+                        pieceLeft(s);
+                        d2 = 0;
+                        return tem;
+                    }
+                    if (tem === 3) {
+                        pieceLeft(s);
+                        d3 = 0;
+                        return tem;
+                    }
+                    if (tem === 4) {
+                        pieceLeft(s);
+                        d4 = 0;
+                        return tem;
+                        //超距离离盘
+
+                    }
+                } else {
+
+
+                    //正常离盘
+                    switch (step) {
+                        case d1: {
+                            d1 = 0;
+                            pieceLeft(s);
+                            return 1;
+                        }
+                        case d2: {
+                            d2 = 0;
+                            pieceLeft(s);
+                            return 2;
+                        }
+                        case d3: {
+                            d3 = 0;
+                            pieceLeft(s);
+                            return 3;
+                        }
+                        case d4: {
+                            d4 = 0;
+                            pieceLeft(s);
+                            return 4;
+                        }
+                        default: {
+                            return 0;
+                        }
+                    }
+                }
+                //正常离盘
+            } else {
+
+                //不能离盘直接返回
+                return 0;
+            }
+        } else {
+            //目标不是离盘
+            //获取移动类型/*1为正常移动 2为吃子移动 0为无法移动*/
+            let tem = move_type(boardNumList[s], boardNumList[e]);
+            if (tem === 1) {
+                //正常移动
+                switch (step) {
+                    case d1: {
+                        d1 = 0;
+                        pieceLeft(s);
+                        pieceCome(e);
+                        return 1;
+                    }
+                    case d2: {
+                        d2 = 0;
+                        pieceLeft(s);
+                        pieceCome(e);
+                        return 2;
+                    }
+                    case d3: {
+                        d3 = 0;
+                        pieceLeft(s);
+                        pieceCome(e);
+                        return 3;
+                    }
+                    case d4: {
+                        d4 = 0;
+                        pieceLeft(s);
+                        pieceCome(e);
+                        return 4;
+                    }
+                    default: {
+                        return 0;
+                    }
+                }
+            } else if (tem === 2) {
+                switch (step) {
+                    case d1: {
+                        d1 = 0;
+                        hit(s, e);
+                        return 1;
+                    }
+                    case d2: {
+                        d2 = 0;
+                        hit(s, e);
+                        return 2;
+                    }
+                    case d3: {
+                        d3 = 0;
+                        hit(s, e);
+                        return 3;
+                    }
+                    case d4: {
+                        d4 = 0;
+                        hit(s, e);
+                        return 4;
+                    }
+                    default: {
+                        return 0;
+                    }
+                }
+            } else {
+                return 0;
+            }
+        }
+    }
+
+    function score() {
+        let score;
+        if (bflag === 0) {
+            score = wflag;
+            if (lastw > 18) {
+                score = wflag * 3;
+            }
+            if (wflag === 15) {
+                score = wflag * 2;
+            }
+            alert("black胜利，得分为" + score + "。");
+        } else {
+            score = bflag;
+            if (lastb < 7) {
+                score = bflag * 3;
+            }
+            if (bflag === 15) {
+                score = 30;
+            }
+            alert("white胜利，得分为" + score + "。");
+        }
+    }
+</script>
+</body>
+</html>

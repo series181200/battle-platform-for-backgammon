@@ -1,0 +1,81 @@
+{% extends 'base.html' %}
+{% block title %}游戏大厅{% endblock %}
+{% block content %}
+    <div class="container" style="background: #adadad;opacity: 0.9;">
+        <!-- 搜索框 -->
+        <div style="margin-bottom: 10px;" class="clearfix">
+            <div style="float: right;width: 300px">
+                <form method="get">
+                    <div class="input-group">
+
+                        <input type="text" class="form-control" name="q" placeholder="按房间号查询..."
+                               value="{{ search_data }}">
+                        <span class="input-group-btn">
+                         <button class="btn btn-default" type="submit">
+                             <span class="glyphicon glyphicon-search" aria-hidden="true"></span>
+                         </button>
+                    </span>
+
+                    </div>
+                </form>
+            </div>
+        </div>
+        <!-- 房间列表 -->
+        <table class="table table-bordered">
+            <thead>
+            <tr>
+                <th>ID</th>
+                <th>创建人</th>
+                <th>游戏模式</th>
+                <th>玩家1(或botid)</th>
+                <th>玩家2(或botid)</th>
+                <th>操作</th>
+            </tr>
+            </thead>
+            <tbody>
+            {% for obj in queryset %}
+                <tr>
+                    <td>{{ obj.id }}</td>
+                    <td>{{ obj.account }}</td>
+                    <td>{{ obj.get_mode_display }}</td>
+                    <td>{{ obj.player1_account }}</td>
+                    <td>{{ obj.player2_account }}</td>
+                    {% if obj.mode == 4 %}
+                        {% if not obj.player2_account %}
+                            {% if not obj.account == request.session.info.account %}
+                                <td><a class="btn btn-primary" href="/join/{{ obj.id }}/room/">加入房间</a></td>
+                            {% endif %}
+                        {% else %}
+                            <td>房间已满</td>
+                        {% endif %}
+                    {% else %}
+                        {% if obj.player1_account == request.session.info.account %}
+                            <td><a class="btn btn-primary" href="/continue/{{ obj.id }}/game/">继续对局</a></td>
+                        {% else %}
+                            <td>无法加入</td>
+                        {% endif %}
+                    {% endif %}
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+        <!-- 分页器-->
+        <div class="clearfix" style="position: relative">
+            <ul class="pagination" style="position: absolute;left:50%;transform: translate(-50%,0)">
+                {{ page_string }}
+                <li>
+                    <form style="float: left;margin-left: -1px" method="get">
+                        <input name="page"
+                               style="position: relative;float: left;display: inline-block;width: 80px;border-radius: 0;"
+                               type="text" class="form-control" placeholder="页码"
+                        >
+                        <button style="border-radius: 0" class="btn btn-default" type="submit">跳转</button>
+                    </form>
+                </li>
+            </ul>
+        </div>
+    </div>
+{% endblock %}
+{% block js %}
+
+{% endblock %}

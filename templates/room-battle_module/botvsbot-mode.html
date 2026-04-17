@@ -1,0 +1,1100 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Bot对战模式{% endblock %}
+
+{% block content %}
+    <html lang="zh-CN">
+
+    <!--skulpt引入-->
+    <script src="../../static/skulpt-master/dist/skulpt.min.js" type="text/javascript"></script>
+    <script src="../../static/skulpt-master/dist/skulpt-stdlib.js" type="text/javascript"></script>
+    <script src="http://cdn.bootcss.com/ace/1.2.4/ace.js"></script>
+    <script src="http://cdn.bootcss.com/ace/1.2.4/ext-language_tools.js"></script>
+
+    <!--skulpt配置-->
+    <script type="text/javascript">
+        //输出函数1
+        function outf1(text) {
+            let mypre = document.getElementById("output1");  //
+            mypre.innerHTML = mypre.innerHTML + text;  //文字输出
+        }
+
+        function outf2(text) {
+            let mypre = document.getElementById("output2");  //
+            mypre.innerHTML = mypre.innerHTML + text;  //文字输出
+        }
+
+        //设置skulpt参考函数
+        function builtinRead(x) {
+            if (Sk.builtinFiles === undefined || Sk.builtinFiles["files"][x] === undefined)
+                throw "File not found: '" + x + "'";
+            return Sk.builtinFiles["files"][x];
+        }
+
+        //运行sk
+        function runit1() {
+            console.log("黑棋is going")
+            let prog = document.getElementById("yourcode1").value; //读取用户输入的内容
+            let mypre = document.getElementById("output1");   //获取输出框
+            mypre.innerHTML = '';
+            // Sk.pre = "output1";
+            Sk.configure({
+                inputfun: function (prompt) {
+                    // return window.prompt(prompt);
+                    return new Promise(
+                        function (resolve) {
+                            let textareavalue = document.getElementById('input1').value;
+                            resolve(textareavalue.replace(/\n|\r/g, ""));
+                        }
+                    )
+                },
+                inputfunTakesPrompt: true,
+                output: outf1,
+                read: builtinRead,
+                __future__: Sk.python3
+            });
+
+            let myPromise = Sk.misceval.asyncToPromise(function () {
+                return Sk.importMainWithBody("<stdin>", false, prog, true);
+            });
+
+            //抛出异常
+            myPromise.then(function (mod) {
+                    console.log('success');    //执行成功，显示success
+                },
+                function (err) {
+                    console.log(err.toString());   //执行失败，在控制台显示 err
+                });
+        }
+
+        function runit2() {
+
+            console.log("白棋 is going")
+            let prog = document.getElementById("yourcode2").value; //读取用户输入的内容
+            let mypre = document.getElementById("output2");   //获取输出框
+            mypre.innerHTML = '';
+            // Sk.pre = "output1";
+            Sk.configure({
+                inputfun: function (prompt) {
+                    // return window.prompt(prompt);
+                    return new Promise(
+                        function (resolve) {
+                            let textareavalue = document.getElementById('input2').value;
+                            resolve(textareavalue.replace(/\n|\r/g, ""));
+                        }
+                    )
+                },
+                inputfunTakesPrompt: true,
+                output: outf2,
+                read: builtinRead,
+                __future__: Sk.python3
+            });
+            let myPromise = Sk.misceval.asyncToPromise(function () {
+                return Sk.importMainWithBody("<stdin>", false, prog, true);
+            });
+            //抛出异常
+            myPromise.then(function (mod) {
+                    console.log('success');    //执行成功，显示success
+                },
+                function (err) {
+                    console.log(err.toString());   //执行失败，在控制台显示 err
+                });
+        }
+    </script>
+
+    <!--公用css-->
+    <style>
+        .divboard {
+            width: 1100px;
+            height: 700px;
+            background: url({% static 'img/bg-board.png' %}) round;
+            position: relative;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -0%);
+        }
+
+        .pp {
+            width: 60px;
+            height: 60px;
+            padding: 0;
+            border: none;
+            position: absolute;
+            transform: translate(-50%, -50%);
+            margin: unset;
+        }
+
+        .h1dice {
+            width: 60px;
+            height: 60px;
+            padding: 0;
+            border: none;
+            position: absolute;
+            transform: translate(-50%, -0%);
+            margin: unset;
+        }
+
+        .bttoreplay {
+            width: 65px;
+            height: 40px;
+            position: absolute;
+            padding: 0;
+            left: 1015px;
+            top: 30px;
+            background: #336699;
+        }
+
+        .bttowrite {
+            width: 65px;
+            height: 40px;
+            position: absolute;
+            padding: 0;
+            left: 1015px;
+            top: 80px;
+            background: #336699;
+
+        }
+
+        .bttoread {
+            width: 65px;
+            height: 40px;
+            position: absolute;
+            padding: 0;
+            left: 1015px;
+            top: 130px;
+            background: #336699;
+        }
+
+        .bttomove {
+            width: 80px;
+            height: 25px;
+            padding: 0;
+            position: absolute;
+            background-color: #445566;
+            color: #f0f0f0;
+            transform: translate(-50%, -0%);
+        }
+
+        .bttodight {
+            width: 65px;
+            height: 62px;
+            position: absolute;
+            padding: 0;
+            left: 1015px;
+            top: 612px;
+            background: #336699;
+        }
+
+        #bt25 {
+            left: 510px;
+            top: 345px;
+        }
+
+        #bt0 {
+            left: 510px;
+            top: 315px;
+        }
+
+        #bt1 {
+            left: 970px;
+            top: 0;
+        }
+
+        #bt2 {
+            left: 890px;
+            top: 0;
+        }
+
+        #bt3 {
+            left: 810px;
+            top: 0;
+        }
+
+        #bt4 {
+            left: 730px;
+            top: 0;
+        }
+
+        #bt5 {
+            left: 650px;
+            top: 0;
+        }
+
+        #bt6 {
+            left: 570px;
+            top: 0;
+        }
+
+        #bt12 {
+            left: 60px;
+            top: 0;
+        }
+
+        #bt11 {
+            left: 140px;
+            top: 0;
+        }
+
+        #bt10 {
+            left: 220px;
+            top: 0;
+        }
+
+        #bt9 {
+            left: 300px;
+            top: 0;
+        }
+
+        #bt8 {
+            left: 380px;
+            top: 0;
+        }
+
+        #bt7 {
+            left: 460px;
+            top: 0;
+        }
+
+        #bt13 {
+            left: 60px;
+            top: 675px;
+        }
+
+        #bt14 {
+            left: 140px;
+            top: 675px;
+        }
+
+        #bt15 {
+            left: 220px;
+            top: 675px;
+        }
+
+        #bt16 {
+            left: 300px;
+            top: 675px;
+        }
+
+        #bt17 {
+            left: 380px;
+            top: 675px;
+        }
+
+        #bt18 {
+            left: 460px;
+            top: 675px;
+        }
+
+        #bt19 {
+            left: 570px;
+            top: 675px;
+        }
+
+        #bt20 {
+            left: 650px;
+            top: 675px;
+        }
+
+        #bt21 {
+            left: 730px;
+            top: 675px;
+        }
+
+        #bt22 {
+            left: 810px;
+            top: 675px;
+        }
+
+        #bt23 {
+            left: 890px;
+            top: 675px;
+        }
+
+        #bt24 {
+            left: 970px;
+            top: 675px;
+        }
+
+        #btn {
+            left: 1047px;
+            top: 200px;
+            width: 68px;
+            opacity: 1;
+            text-align: center;
+
+        }
+    </style>
+
+    <!--css-->
+    <style>
+        .text {
+            width: 350px;
+            height: 700px;
+            float: left;
+            border: 3px solid #dddddd;
+            position: relative;
+            word-wrap: break-word;
+        }
+    </style>
+
+    <!--侧边栏（存储skulpt信息）-->
+    <div id="text" class="text" style="display: none">
+        <form>
+            <!-- textarea是用户输入代码的部分，在此区域填写代码，每次运行都会显示 -->
+            <textarea id="yourcode1" cols="60" rows="10" style="display: none">{{ obj1.code }}
+        </textarea><br/>
+            <textarea id="yourcode2" cols="60" rows="10" style="display: none">{{ obj2.code }}
+        </textarea><br/>
+            <!-- input是用户输入信息部分，输入的信息会被yourcode1中程序以input防暑获取-->
+            <textarea id="input1" cols="60" rows="10" style="display: none">
+        </textarea><br/>
+            <textarea id="input2" cols="60" rows="10" style="display: none">
+        </textarea><br/>
+            <!-- 按钮：开始执行 -->
+            <button type="button" onclick="runit1()" style="display: none">Run1</button>
+            <button type="button" onclick="runit2()" style="display: none">Run2</button>
+
+        </form>
+        <!-- 文字输出部分 -->
+        <pre id="output1" style="display: none"></pre>
+        <pre id="output2" style="display: none"></pre>
+
+    </div>
+
+    <!--信息存储-->
+    <div style="display: none">
+        <div style="display: none" id="player1">botId:{{ obj1.id }} {{ obj1.botName }}</div>
+        <div style="display: none" id="player2">botId:{{ obj2.id }} {{ obj2.botName }}</div>
+        <div style="display: none" id="b1">{{ obj1.id }}</div>
+        <div style="display: none" id="b2">{{ obj2.id }}</div>
+        <div style="display: none" id="room_id">{{ room_id }}</div>
+    </div>
+
+    <!--棋盘主体-->
+    <div id="board" class="divboard">
+        <a type="button" class="bttoreplay" href="/index/"
+           style="color: black;height: auto;font-size: 25px;text-align: center;border: 3px black;">离开</a>
+        <button type="button" class="bttowrite" onclick="saveReplay()">保存对局</button>
+        <button type="button" class="bttomove" id="bt0" value="0" onclick="tryToMove(0)">白bar</button>
+        <button type="button" class="bttomove" id="bt25" value="25" onclick="tryToMove(25)">黑bar</button>
+        <button type="button" class="bttomove" id="btn" value="26" style="height: 350px" onclick="tryToMove(26)">
+            移<br>动<br>到<br>此<br>处<br>以<br>离<br>盘
+        </button>
+        <button type="button" class="bttomove" id="bt0" value="0" onclick=" tryToMove(0)">白bar</button>
+        <button type="button" class="bttomove" id="bt1" value="1" onclick="tryToMove(1)">1</button>
+        <button type="button" class="bttomove" id="bt2" value="2" onclick="tryToMove(2)">2</button>
+        <button type="button" class="bttomove" id="bt3" value="3" onclick="tryToMove(3)">3</button>
+        <button type="button" class="bttomove" id="bt4" value="4" onclick="tryToMove(4)">4</button>
+        <button type="button" class="bttomove" id="bt5" value="5" onclick="tryToMove(5)">5</button>
+        <button type="button" class="bttomove" id="bt6" value="6" onclick="tryToMove(6)">6</button>
+        <button type="button" class="bttomove" id="bt7" value="7" onclick="tryToMove(7)">7</button>
+        <button type="button" class="bttomove" id="bt8" value="8" onclick="tryToMove(8)">8</button>
+        <button type="button" class="bttomove" id="bt9" value="9" onclick="tryToMove(9)">9</button>
+        <button type="button" class="bttomove" id="bt10" value="10" onclick="tryToMove(10)">10</button>
+        <button type="button" class="bttomove" id="bt11" value="11" onclick="tryToMove(11)">11</button>
+        <button type="button" class="bttomove" id="bt12" value="12" onclick="tryToMove(12)">12</button>
+        <button type="button" class="bttomove" id="bt13" value="13" onclick="tryToMove(13)">13</button>
+        <button type="button" class="bttomove" id="bt14" value="14" onclick="tryToMove(14)">14</button>
+        <button type="button" class="bttomove" id="bt15" value="15" onclick="tryToMove(15)">15</button>
+        <button type="button" class="bttomove" id="bt16" value="16" onclick="tryToMove(16)">16</button>
+        <button type="button" class="bttomove" id="bt17" value="17" onclick="tryToMove(17)">17</button>
+        <button type="button" class="bttomove" id="bt18" value="18" onclick="tryToMove(18)">18</button>
+        <button type="button" class="bttomove" id="bt19" value="19" onclick="tryToMove(19)">19</button>
+        <button type="button" class="bttomove" id="bt20" value="20" onclick="tryToMove(20)">20</button>
+        <button type="button" class="bttomove" id="bt21" value="21" onclick="tryToMove(21)">21</button>
+        <button type="button" class="bttomove" id="bt22" value="22" onclick="tryToMove(22)">22</button>
+        <button type="button" class="bttomove" id="bt23" value="23" onclick="tryToMove(23)">23</button>
+        <button type="button" class="bttomove" id="bt24" value="24" onclick="tryToMove(24)">24</button>
+    </div>
+
+    <!--程序规则-->
+    <script type="text/javascript">
+        let win = -1;
+        let boardLog = '';
+        let d1, d2, d3, d4;/*四枚（最多）棋子的值*/
+        let bflag, wflag;/* 黑白棋子数*/
+        let turn = 0; /*0为黑1为白*/
+        let lastw = 1, lastb = 24;/*白棋和黑棋最后的棋子所在列数,黑棋找最小白棋找最大*/
+        let boardNumList = [0, 4, 0, 0, 0, 0, 9, 0, 5, 0, 0, 0, 10, 9, 0, 0, 0, 6, 0, 10, 0, 0, 0, 0, 3, 0];
+        let tops = [100, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 645, 645, 645, 645, 645, 645, 645, 645, 645, 645, 645, 645, 410];
+        let left = [512, 970, 888, 806, 720, 640, 560, 470, 387, 305, 218, 137, 57, 57, 137, 218, 305, 387, 470, 560, 640, 720, 806, 888, 970, 512];
+        updateBoard();
+
+        //每次移动后调用删除所有pp（适用于单人模式不刷新html）
+        function delpp() {
+            let element, pElements = document.getElementsByTagName('p');
+            while ((pElements.length > 0)) {
+                element = pElements[0];
+                element.parentElement.removeChild(element);
+            }
+        }
+
+        //每次移动后调用删除所有骰子（适用于单人模式不刷新html）
+        function delh1() {
+            let element, pElements = document.getElementsByTagName('h1');
+            while ((pElements.length > 0)) {
+                element = pElements[0];
+                element.parentElement.removeChild(element);
+            }
+        }
+
+        //根据boardNumList信息渲染棋盘生成棋子
+        function updateBoard() {
+            boardLog = boardLog + boardNumList.join(",") + ",";
+            bflag = wflag = 0;
+            lastw = 0;
+            lastb = 100;
+            canNotMove = 0;
+            console.log(boardNumList);
+            delpp();
+            let paraDiv = document.getElementById("board");
+            for (let idx = 0; idx < boardNumList.length; idx++) {
+                let num = boardNumList[idx];
+                if (num === 0) {/* 如果没有棋子*/
+
+                } else if (num % 2 === 0) {/*如果为黑棋*/
+
+                    lastb = lastb > idx ? idx : lastb;
+                    for (let i = 0; i < num / 2; i++) {
+                        let newp = document.createElement("p");
+                        newp.setAttribute("class", "pp");
+                        if (idx <= 12) {
+                            newp.style.top = (tops[idx] + i * 30).toString() + 'px';
+                        } else {
+                            newp.style.top = (tops[idx] - i * 30).toString() + 'px';
+                        }
+                        newp.style.left = (left[idx]).toString() + 'px';
+                        newp.style.background = "url({% static 'img/bg-black.png' %})round";
+                        paraDiv.appendChild(newp);
+                        bflag++;
+                    }
+                } else {/*如果为白棋*/
+                    lastw = lastw < idx ? idx : lastw;
+                    for (let i = 0; i < num / 2; i++) {
+                        let newp = document.createElement("p");
+                        newp.setAttribute("class", "pp");
+                        if (idx <= 12) {
+                            newp.style.top = (tops[idx] + i * 30).toString() + "px";
+                        } else {
+                            newp.style.top = (tops[idx] - i * 30).toString() + "px";
+                        }
+                        newp.style.left = (left[idx]).toString() + "px";
+                        newp.style.background = "url({% static 'img/bg-white.png' %})round";
+                        paraDiv.appendChild(newp);
+                        wflag++;
+                    }
+                }
+            }
+            if (bflag === 0 || wflag === 0) {
+                getscore();
+            }
+        }
+
+
+        //判断是否无棋可走1为是
+        function isNoPlaceToBack() { /* 没有可以返场的位置了*/
+            if (boardNumList[0] === 0 && boardNumList[25] === 0) {
+                return 0;
+            }
+            if (turn === 0 && boardNumList[25] !== 0) {//如果回合为黑且黑bar有棋子
+                if (d1 === d2) { //回合为黑且黑bar有棋子-骰子相等
+                    if (boardNumList[d1] % 2 === 1 && boardNumList[d1] > 1) {
+                        //可以走到的位置有大于一个的白棋-骰子相等-回合为黑且黑bar有棋子
+                        return 1;
+                    }
+                } else {
+                    if ((boardNumList[d1] % 2 === 1 && boardNumList[d1] > 1) && boardNumList[d2] % 2 === 1 && boardNumList[d2] > 1) {
+                        //可以走到的位置有大于一个的白棋-骰子不相等-回合为黑且黑bar有棋子
+                        return 1;
+                    }
+                }
+                return 0;
+            } else if (turn === 1 && boardNumList[0] !== 0) {//回合为白且白bar有棋子
+                if (d1 === d2) {//骰子相等-回合为白且白bar有棋子
+                    if (boardNumList[25 - d1] % 2 === 0 && boardNumList[25 - d1] > 2) {
+                        //可以走到的位置有大于一个的黑子-骰子相等-回合为白且白bar有棋子
+                        return 1;
+                    }
+                } else {//骰子不相等-回合为白且白bar有棋子
+                    if ((boardNumList[25 - d1] % 2 === 0 && boardNumList[25 - d1] > 2) && (boardNumList[25 - d2] % 2 === 0 && boardNumList[25 - d2] > 2)) {
+                        //可以走到的位置有大于一个的黑子-骰子不相等-回合为白且白bar有棋子
+                        return 1;
+                    }
+                }
+                return 0;
+            }
+            return 0;
+        }
+
+        //判断行走类型 1为正常移动 2为吃子移动 0为无法移动
+        function move_type(sn, en) {/*1为正常移动 2为吃子移动 0为无法移动*/
+            if (en === 0) {//目的地无棋子
+                return 1;
+            } else {
+                if (sn % 2 === en % 2) {//目的地有棋子但是同色
+                    return 1;
+                } else {//目的地有棋子但是不同色
+                    if (en < 3) {
+                        return 2;
+                    }
+                }
+            }
+            return 0;
+        }
+
+        //判断是否满足离盘条件 true为是
+        function canMoveOut() {/*true为可以离盘*/
+            return (turn === 0 && lastb >= 19 && boardNumList[25] === 0) || (turn === 1 && lastw <= 6 && boardNumList[0] === 0);
+        }
+
+        //判断是否可以超距离离盘1为是
+        function lastIsOver() {/*最后的棋子与终点的距离都小于最小的骰子 最后的棋子走最小的步数都会超过终点 返回最小的没有用过的骰子 3即为都一样0为不满足*/
+            let max;
+            let num1 = [d1, d2, d3, d4];
+            let num = num1.slice();
+            for (let i = 0; i < num.length; i++) {
+
+                if (num[i] === 0) {
+                    num[i] = -999;
+                }
+            }
+            let smallId = 0;
+            max = Math.max.apply(null, num);
+            switch (max) {
+                case d1: {
+                    smallId = 1;
+                    break;
+                }
+                case d2: {
+                    smallId = 2
+                    break;
+                }
+                case d3: {
+                    smallId = 3;
+                    break;
+                }
+                case d4: {
+                    smallId = 4;
+                    break;
+                }
+            }
+            if (turn === 0) {
+                if (parseInt(lastb) + parseInt(max) > 25) {
+                    return smallId;
+                }
+            } else {
+                if (parseInt(lastw) - parseInt(max) < 0) {
+                    return smallId;
+                }
+            }
+            return 0;
+        }
+
+        //棋子离开 参数l为要离盘棋子原本位置 服务于move函数
+        function pieceLeft(l) {
+            if (turn === 0) {
+                boardNumList[l] -= 2;
+            } else {
+                if (boardNumList[l] === 1) {
+                    boardNumList[l] = 0;
+                } else {
+                    boardNumList[l] -= 2;
+                }
+            }
+        }
+
+        //棋子移动 参数l为目标位置 服务于move函数
+        function pieceCome(l) {
+            if (turn === 0) {
+                boardNumList[l] += 2;
+            } else {
+                if (boardNumList[l] === 0) {
+                    boardNumList[l] = 1;
+                } else {
+                    boardNumList[l] += 2;
+                }
+            }
+        }
+
+        //吃子移动 参数s为出发位置 e为终点位置 服务于move函数
+        function hit(s, e) {
+            if (turn === 0) {
+                boardNumList[s] -= 2;
+                boardNumList[e] = 2;
+                if (boardNumList[0] === 0) {
+                    boardNumList[0] = 1;
+                } else {
+                    boardNumList[0] += 2;
+                }
+            } else {
+                if (boardNumList[s] === 1) {
+                    boardNumList[s] = 0;
+                    boardNumList[e] = 1;
+                    boardNumList[25] += 2;
+                } else {
+                    boardNumList[s] -= 2;
+                    boardNumList[e] = 1;
+                    boardNumList[25] += 2;
+                }
+            }
+        }
+
+        //移动，s起点，e终点 返回用掉的骰子编号
+                function move(s, e) {     //返回值为用掉的骰子的编号
+
+            if (turn === 0) {
+                if (e < s && s !== 25) {		//黑棋回合倒着走但是不是返场操作
+                    return 0;
+                }
+            }
+            if (turn === 1) {     //白棋回合倒着走但不是返场操作也不是离盘操作
+                if (e > s && s !== 0 && e !== 26) {
+                    return 0;
+                }
+            }
+
+
+            let step = Math.abs(e - s);
+            if (turn === 1 && s === 0) {  /*白子放回*/
+                step = Math.abs(e - 25);
+            }
+            if (turn === 1 && e === 26) {/*白子离盘*/
+                step = Math.abs(0 - s);
+            }
+            if (turn === 0 && s === 25) {//黑子放回
+                step = Math.abs(e - 0);
+            }
+            if (turn === 0 && e === 26) {//黑子离盘
+                step = Math.abs(25 - s);
+            }
+
+            if (e === 26) {//如果目标为离盘
+                if (canMoveOut()) {
+                    //正常离盘
+                    switch (step) {
+                        case d1: {
+                            d1 = 0;
+                            pieceLeft(s);
+                            return 1;
+                        }
+                        case d2: {
+                            d2 = 0;
+                            pieceLeft(s);
+                            return 2;
+                        }
+                        case d3: {
+                            d3 = 0;
+                            pieceLeft(s);
+                            return 3;
+                        }
+                        case d4: {
+                            d4 = 0;
+                            pieceLeft(s);
+                            return 4;
+                        }
+                        default: {
+                            let tem = lastIsOver();
+
+                            if (tem) {
+                                //超距离离盘
+                                if (tem === 1) {
+                                    pieceLeft(s);
+                                    d1 = 0;
+                                    return 1;
+                                }
+                                if (tem === 2) {
+                                    pieceLeft(s);
+                                    d2 = 0;
+                                    return 2;
+                                }
+                                if (tem === 3) {
+                                    pieceLeft(s);
+                                    d3 = 0;
+                                    return 3;
+                                }
+                                if (tem === 4) {
+                                    pieceLeft(s);
+                                    d4 = 0;
+                                    return 4;
+                                    //超距离离盘
+
+                                }
+
+                            }
+                            return 0;
+                        }
+                    }
+                    //正常离盘
+                } else {
+
+                    //不能离盘直接返回
+                    return 0;
+                }
+            } else {
+                //目标不是离盘
+                //获取移动类型/*1为正常移动 2为吃子移动 0为无法移动*/
+                let tem = move_type(boardNumList[s], boardNumList[e]);
+                if (tem === 1) {
+                    //正常移动
+                    switch (step) {
+                        case d1: {
+                            d1 = 0;
+                            pieceLeft(s);
+                            pieceCome(e);
+                            return 1;
+                        }
+                        case d2: {
+                            d2 = 0;
+                            pieceLeft(s);
+                            pieceCome(e);
+                            return 2;
+                        }
+                        case d3: {
+                            d3 = 0;
+                            pieceLeft(s);
+                            pieceCome(e);
+                            return 3;
+                        }
+                        case d4: {
+                            d4 = 0;
+                            pieceLeft(s);
+                            pieceCome(e);
+                            return 4;
+                        }
+                        default: {
+                            return 0;
+                        }
+                    }
+                } else if (tem === 2) {
+                    switch (step) {
+                        case d1: {
+                            d1 = 0;
+                            hit(s, e);
+                            return 1;
+                        }
+                        case d2: {
+                            d2 = 0;
+                            hit(s, e);
+                            return 2;
+                        }
+                        case d3: {
+                            d3 = 0;
+                            hit(s, e);
+                            return 3;
+                        }
+                        case d4: {
+                            d4 = 0;
+                            hit(s, e);
+                            return 4;
+                        }
+                        default: {
+                            return 0;
+                        }
+                    }
+                } else {
+                    return 0;
+                }
+            }
+        }
+
+        //得分函数 返回得分
+        let score = 0;
+
+        function getscore() {
+            if (bflag === 0) {
+                score = wflag;
+                if (lastw > 18) {
+                    score = wflag * 3;
+                }
+                if (wflag === 15) {
+                    score = wflag * 2;
+                }
+                win = 0;
+
+                clearInterval(intId);
+                alert("black胜利，得分为" + score + "。");
+                whoIsWinner();
+            } else {
+                score = bflag;
+                if (lastb < 7) {
+                    score = bflag * 3;
+                }
+                if (bflag === 15) {
+                    score = 30;
+                }
+                win = 1;
+
+                clearInterval(intId);
+                alert("white胜利，得分为" + score + "。");
+                whoIsWinner();
+
+            }
+
+        }
+    </script>
+
+    <!--bot决策处理-->
+    <script>
+        function alternate_turns() {
+            if (turn === 1) {
+                turn = 0;
+            } else {
+                turn = 1;
+            }
+        }
+
+        //决策转move函数
+        function readyToMove(a, t) {
+            let move = a.trim().split(/[\s\n]+/);
+            console.log("获得决策" + move);
+            if (t === 1) {
+                for (let i = 1; i <= move.length - 1; i += 2) {
+                    move[i] = parseInt(move[i]);
+                    move[i - 1] = parseInt(move[i - 1]);
+                    move[i - 1] = pos(move[i - 1]);
+                    //i-1 为起点  i 为骰子要 改为终点
+                    if (move[i - 1] === 0) {
+                        move[i] = 25 - move[i];
+                    } else {
+                        move[i] = move[i - 1] - move[i];
+                        if (move[i] <= 0) {
+                            move[i] = 26;
+                        }
+                    }
+                }
+            } else {
+                for (let i = 1; i <= move.length - 1; i += 2) {
+                    move[i] = parseInt(move[i]);
+                    move[i - 1] = parseInt(move[i - 1]);
+
+                    if (move[i - 1] === 25) {
+                        move[i - 1] = 25;
+                        move[i] = move[i];
+                    } else {
+                        move[i - 1] = pos(move[i - 1]);
+                        move[i] = move[i - 1] + move[i];
+                        if (move[i] >= 25) {
+                            move[i] = 26;
+                        }
+                    }
+                }
+            }
+            console.log(move);
+            return move;
+        }
+
+        //决策转move函数（非倒转去决策）
+        function readyToMove1(a,t){
+            let move = a.trim().split(/[\s\n]+/);
+            console.log("获得决策" + move);
+            if (t === 1) {
+                for (let i = 1; i <= move.length - 1; i += 2) {
+                    move[i] = parseInt(move[i]);
+                    move[i - 1] = parseInt(move[i - 1]);
+                    //i-1 为起点  i 为骰子要 改为终点
+                    if (move[i - 1] === 0) {
+                        move[i] = 25 - move[i];
+                    } else {
+                        move[i] = move[i - 1] - move[i];
+                        if (move[i] <= 0) {
+                            move[i] = 26;
+                        }
+                    }
+                }
+            } else {
+                for (let i = 1; i <= move.length - 1; i += 2) {
+                    move[i] = parseInt(move[i]);
+                    move[i - 1] = parseInt(move[i - 1]);
+
+                    if (move[i - 1] === 25) {
+                        move[i - 1] = 25;
+                        move[i] = move[i];
+                    } else {
+                        move[i] = move[i - 1] + move[i];
+                        if (move[i] >= 25) {
+                            move[i] = 26;
+                        }
+                    }
+                }
+            }
+            console.log(move);
+            return move;
+        }
+
+
+        //决策取反
+        //1  2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24
+        //24 23 22 21 20 19
+        function pos(a) {
+            if (a === 0) {
+                return 0;
+            }
+            return 25 - a;
+
+        }
+
+        //移动函数
+        function Botmove(m) {
+            console.log("移动序列为", m);
+
+            for (let n = 0; n < m.length; n += 2) {
+                if (move(m[n], m[n + 1]) ===0){
+                       if(turn === 0){
+                           wflag = 0;
+                           getscore();
+                           clearInterval(intId);
+                           alert("黑棋移动犯规");
+                           break;
+                       }else {
+                           bflag = 0;
+                           getscore();
+                           clearInterval(intId);
+                           alert("白棋移动犯规");
+                           break;
+                       }
+                }
+                console.log("移动", m[n], m[n + 1]);
+                updateBoard();
+            }
+            console.log("移动完了");
+        }
+
+        //同步骰子信息
+        function updateDice(n1, n2) {
+            if (n1 === n2) {
+                d1 = d2 = d3 = d4 = n1;
+            } else {
+                d1 = n1;
+                d2 = n2;
+            }
+
+        }
+    </script>
+
+    <!--bot对战驱动-->
+    <script>
+        let intId = setInterval(
+            function () {
+                if (turn === 0) {
+                    let ran1 = Math.floor(Math.random() * 6) + 1;
+                    let ran2 = Math.floor(Math.random() * 6) + 1;
+                    console.log("骰子：",ran1,ran2);
+                    updateDice(ran1, ran2);
+                    let string = boardNumList.join(" ");
+                    string += " " + d1 + " " + d2 + " " + turn;
+                    document.getElementById("input1").innerText = string;
+                    runit1();
+                    setTimeout(function () {
+                        let string2 = document.getElementById('output1').innerText;
+                        let move = readyToMove1(string2, turn);
+                        if (move.length>1) {
+                            Botmove(move);
+                            updateBoard();
+
+                        }else {
+                            console.log("无棋可走");
+                        }
+                        alternate_turns();
+                    }, 1400)
+                } else {
+                    let ran1 = Math.floor(Math.random() * 6) + 1;
+                    let ran2 = Math.floor(Math.random() * 6) + 1;
+                    console.log("骰子：",ran1,ran2);
+                    updateDice(ran1, ran2);
+                    let string = boardNumList.join(" ");
+                    string += " " + d1 + " " + d2 + " " + turn;
+                    document.getElementById("input2").innerText = string;
+                    runit2();
+                    setTimeout(function () {
+                        let string2 = document.getElementById('output2').innerText;
+                        let move = readyToMove1(string2, turn);
+                        if (move.length>1) {
+                            Botmove(move);
+                            updateBoard();
+                        }else {
+                            console.log("无棋可走");
+                        }
+                        alternate_turns();
+                    }, 1400)
+                }
+            }
+            , 3000)
+    </script>
+
+    <!--保存回放-->
+    <script>
+        function saveReplay() {
+            $.ajax({
+                url: '/save/replay/',
+                type: 'post',
+                data: {
+                    boardLog: boardLog,
+                    player1: document.getElementById('player1').innerText,
+                    player2: document.getElementById('player2').innerText
+                },
+                dataType: 'JSON',
+                success(res) {
+                    console.log(res);
+                }
+            })
+
+        }
+    </script>
+
+    <!--获取得分-->
+    <script>
+        let winner = '';
+        let loser = '';
+
+        function whoIsWinner() {
+            if (win === 0) {
+                winner = document.getElementById('b1').innerText;
+                loser = document.getElementById('b2').innerText;
+                console.log(winner,'胜利',loser,'失败');
+            }
+            if (win === 1) {
+                winner = document.getElementById('b2').innerText;
+                loser = document.getElementById('b1').innerText;
+                console.log(winner,'胜利',loser,'失败');
+            }
+            updateScore();
+        }
+
+        function updateScore() {
+            $.ajax({
+                url: '/updateScore/',
+                type: 'post',
+                data: {
+                    winner: winner,
+                    loser: loser,
+                    score: score
+                },
+                dataType: 'JSON',
+                success(res) {
+                    console.log(res);
+                }
+            })
+
+        }
+    </script>
+
+    <!--离开后删除房间-->
+    <script>
+    $(window).on('beforeunload', function() {
+			$.ajax({
+				url: '/delete/room/',
+				type: 'POST',
+				data: {
+                    room_id: document.getElementById('room_id').innerText
+				},
+                dataType: 'JSON',
+				success: function(response) {
+					console.log(response);
+				},
+				error: function(xhr, status, error) {
+					console.error('Failed to save data:', error);
+				}
+			});
+		});
+    </script>
+{% endblock %}

@@ -1,0 +1,86 @@
+{% extends 'base.html' %}\
+{% load static %}
+{% block title %}主页{% endblock %}
+{% block content %}
+    <!-- Button trigger modal -->
+    <div class="container" style="width:80%;border: #666666 solid 3px;background-color: #66512c;opacity: 0.8;position: relative">
+        <div style="float: left"><img  style="height: 200px" src="{% static 'img/bg-game-logo.png' %}" alt="no info"></div>
+        <div style="float: left;color:white;font-size:20px;width: 65%;margin-left: 20px" >
+            西洋双陆棋游戏规则：西洋双陆棋供两人玩。棋盘分为4部分，或称4大区。每部分用黑、白颜色交替标出6个楔形狭长区或小据点。有一条称作边界的垂直线把棋盘分成内区和外区。比赛时一方使用15枚白棋子，另一方使用15枚黑棋子。双方根据其所投骰子上显示的点数，从各自的内区(亦称本区)向相反方向从一个据点到另一个据点移动自己的棋子。两枚骰子显示的点数可分别用来移动两枚棋子，也可以把它们加起来去移动一枚棋子。出现对麼(骰子显示两个相同的数字)时，加倍计算；例如两个6点应按4个6点计算。
+        </div>
+        <div style="right:3%;top:50%;transform:translate(0,-50%);position: absolute">
+            <div><input id="btnCreateRoom" type="button" value="创建房间" class="btn btn-primary"></div>
+            <div><a href="/join/hall/" class="btn btn-primary">进入大厅</a></div>
+        </div>
+    </div>
+    <!-- 对话框 -->
+    <div class="modal fade" id="myModal" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span
+                            aria-hidden="true">&times;</span></button>
+                    <h4 class="modal-title" id="myModalLabel">创建游戏</h4>
+                </div>
+                <div class="modal-body">
+                    <form id="formCreateRoom" method="post" novalidate>
+                        {% csrf_token %}
+                        {% for field in form %}
+                            <div class="form-group">
+                                <label>{{ field.label }}</label>
+                                {{ field }}
+                                <span style="color: red">{{ field.errors.0 }}</span>
+                            </div>
+                        {% endfor %}
+                        <button type="button" id="btnClose" class="btn btn-primary" style="float: right">返回</button>
+                        <button type="button" id="btnCreatGame" class="btn btn-primary" style="float: right">创建
+                        </button>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}
+{% block js %}
+    <script type="text/javascript">
+        $(function () {
+            bindBtnCreateRoomEvent();
+            bindBtnCloseEvent();
+            bindBtnCreatGame();
+        })
+
+        function bindBtnCreateRoomEvent() {
+            $("#btnCreateRoom").click(function () {
+                $('#myModal').modal('show');
+            });
+        }
+
+        function bindBtnCloseEvent() {
+            $("#btnClose").click(function () {
+                $('#myModal').modal('hide');
+            });
+        }
+
+        function bindBtnCreatGame() {
+            $("#btnCreatGame").click(function () {
+                $.ajax({
+                    url: "/create/room/",
+                    type: "post",
+                    data: $("#formCreateRoom").serialize(),
+                    dataType: "JSON",
+                    success: function (res) {
+                        if (res.status) {
+                            window.location.href = `/join/${res.room}/room/`;
+                        } else {
+                            alert("创建失败");
+                        }
+
+                    }
+
+                })
+            });
+        }
+    </script>
+{% endblock %}
